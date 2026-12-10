@@ -83,3 +83,7 @@ deploy/           docker-compose and .env example
 
 - Face models in `backend/models/` are from [OpenCV Zoo](https://github.com/opencv/opencv_zoo) and keep their original licenses.
 - Partner integrations (retailer data feeds) are present in code but need real credentials. In the demo all data comes from the seed script.
+
+## License
+
+[MIT](LICENSE). Face models in `backend/models/` keep their original OpenCV Zoo licenses.
