@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* ── DARK THEME (default) ──────────────────────────────────────────────── */
+:root {
+  --bg: #11141a;
+  --bg-elevated: #14171e;       /* sidebar / topbar */
+  --surface: #1a1e25;            /* cards */
+  --surface-2: #20242c;          /* inputs / hover surfaces */
+  --surface-3: #262a33;          /* badges / inner buttons */
+  --border: #2a2f38;
+  --border-strong: #363b46;
+  --text: #ebedf0;
+  --text-muted: #a4adb7;
+  --text-subtle: #707682;
+  --accent: #3ba3ff;
+  --accent-strong: #0d7dff;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --scrollbar: #363b46;
+  --scrollbar-hover: #464c58;
+}
+
+/* ── LIGHT THEME (ДЕФОЛТ, стиль EKVIO: белые карточки на светло-сером) ──── */
+html.light {
+  --bg: #f2f3f5;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f5f7;
+  --surface-3: #e9ebee;
+  --border: #e5e7eb;
+  --border-strong: #d2d6dc;
+  --text: #17181c;
+  --text-muted: #52565e;
+  --text-subtle: #8b909a;
+  --accent: #0d7dff;
+  --accent-strong: #0b63e6;
+  --success: #10b981;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --scrollbar: #cbd5e1;
+  --scrollbar-hover: #94a3b8;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Акцент платформы: NOVA-синий (cyan→blue бренда) вместо дефолтного indigo.
+   Переопределяем ступени палитры indigo — все bg-indigo-* и text-indigo-* по
+   коду перекрашиваются централизованно, без правок компонентов. */
+@theme {
+  --color-indigo-200: #b3e0ff;
+  --color-indigo-300: #7ccaff;
+  --color-indigo-400: #3ba3ff;
+  --color-indigo-500: #0d7dff;
+  --color-indigo-600: #0b63e6;
+  --color-indigo-700: #0950bf;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* iPhone, приложение с экрана «Домой»: высота окна считается без полосы часов,
+   и на короткой странице снизу оставалась пустая полоса, а нижняя панель
+   вставала над ней. Страница всегда не ниже полного экрана. */
+html,
+body {
+  min-height: 100lvh;
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbars */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 8px;
+  border: 2px solid var(--bg);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* Form controls fallback for select etc */
+select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Mobile: предотвращаем авто-zoom iOS Safari/Chrome при фокусе на input/select.
+ * Триггер срабатывает если font-size < 16px — поднимаем до 16 на мобильных. */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Recharts tooltip */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--surface) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  font-size: 12px !important;
+}
+.recharts-tooltip-wrapper .recharts-tooltip-label {
+  color: var(--text) !important;
+  font-weight: 600 !important;
+  margin-bottom: 4px !important;
+}
+.recharts-tooltip-wrapper .recharts-tooltip-item {
+  color: var(--text-muted) !important;
+}
+.recharts-cartesian-axis-tick-value {
+  fill: var(--text-muted) !important;
+}
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--border) !important;
+}
+.recharts-legend-item-text {
+  color: var(--text-muted) !important;
+}
+
+/* Leaflet permanent value labels on CityMap — centered inside marker */
+.leaflet-tooltip.city-map-value-label {
+  background: transparent;
+  color: #fff;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: none;
+  white-space: nowrap;
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.95),
+    0 0 3px rgba(0, 0, 0, 0.8),
+    0 1px 2px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+.leaflet-tooltip.city-map-value-label::before {
+  display: none;
+}
+
+/* Маленькое название города под кружком */
+.city-map-city-label-wrapper {
+  background: transparent !important;
+  border: 0 !important;
+  pointer-events: none;
+}
+.city-map-city-name {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: center;
+  white-space: nowrap;
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.95),
+    0 0 3px rgba(0, 0, 0, 0.8),
+    0 1px 2px rgba(0, 0, 0, 0.9);
+  line-height: 14px;
+}
+html.light .city-map-city-name {
+  color: #1f2937;
+  text-shadow:
+    0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 3px rgba(255, 255, 255, 0.8),
+    0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+/* ── LIGHT THEME OVERRIDES для Tailwind-цветовых утилит ───────────────────
+   Чтобы не дублировать тысячи `dark:` префиксов, перебиваем светлые оттенки
+   текста (XXX-200/300/400) на тёмные (XXX-700/800) когда активна .light тема.
+   Полупрозрачные фоны neutral-* тоже перебиваем на светлые серые. */
+
+html.light .text-rose-200,
+html.light .text-rose-300 { color: rgb(190 18 60); }
+html.light .text-rose-400 { color: rgb(159 18 57); }
+html.light .text-amber-200,
+html.light .text-amber-300 { color: rgb(180 83 9); }
+html.light .text-amber-400 { color: rgb(146 64 14); }
+html.light .text-sky-200,
+html.light .text-sky-300 { color: rgb(3 105 161); }
+html.light .text-sky-400 { color: rgb(7 89 133); }
+html.light .text-emerald-200,
+html.light .text-emerald-300 { color: rgb(4 120 87); }
+html.light .text-emerald-400 { color: rgb(6 95 70); }
+html.light .text-indigo-200,
+html.light .text-indigo-300 { color: #0b63e6; }
+html.light .text-indigo-400 { color: #0950bf; }
+html.light .text-fuchsia-200,
+html.light .text-fuchsia-300 { color: rgb(134 25 143); }
+
+/* Полупрозрачные neutral-фоны в светлой теме лучше выглядят как светло-серые */
+html.light .bg-neutral-500\/15 { background-color: rgb(226 232 240 / 0.5); }
+html.light .bg-neutral-600\/30 { background-color: rgb(203 213 225 / 0.5); }
+html.light .bg-neutral-700\/30 { background-color: rgb(203 213 225 / 0.5); }
+html.light .bg-neutral-800 { background-color: rgb(241 245 249); }
+html.light .bg-neutral-900\/40,
+html.light .bg-neutral-900\/50 { background-color: rgb(241 245 249); }
+
+/* Цветные полупрозрачные badge-фоны: в светлой теме делаем чуть плотнее */
+html.light .bg-rose-500\/15 { background-color: rgb(254 226 226); }
+html.light .bg-amber-500\/15 { background-color: rgb(254 243 199); }
+html.light .bg-sky-500\/15 { background-color: rgb(224 242 254); }
+html.light .bg-emerald-500\/15 { background-color: rgb(209 250 229); }
+html.light .bg-indigo-500\/10,
+html.light .bg-indigo-500\/15 { background-color: rgb(224 231 255); }
+
+/* dim-bg-overlays (карточки внутри карточек) в светлой теме обычно слишком тёмные */
+html.light .bg-rose-950\/15,
+html.light .bg-rose-950\/20,
+html.light .bg-rose-950\/30 { background-color: rgb(254 226 226); color: rgb(127 29 29); }
+html.light .bg-amber-950\/15,
+html.light .bg-amber-950\/20,
+html.light .bg-amber-950\/30 { background-color: rgb(254 243 199); color: rgb(120 53 15); }
+html.light .bg-emerald-950\/15,
+html.light .bg-emerald-950\/20,
+html.light .bg-emerald-950\/30 { background-color: rgb(209 250 229); color: rgb(6 78 59); }
+
+/* Borders с цветовыми оттенками — тоже подправляем */
+html.light .border-rose-900\/50 { border-color: rgb(254 205 211); }
+html.light .border-amber-700\/40,
+html.light .border-amber-900\/40 { border-color: rgb(253 230 138); }
+html.light .border-emerald-500\/30 { border-color: rgb(110 231 183); }
+html.light .border-rose-500\/30 { border-color: rgb(252 165 165); }
+html.light .border-sky-500\/30 { border-color: rgb(125 211 252); }
+html.light .border-amber-500\/30 { border-color: rgb(253 224 71); }
+html.light .border-indigo-500\/30,
+html.light .border-indigo-500\/40 { border-color: rgb(165 180 252); }
+
+/* Popup details */
+.leaflet-popup.city-map-popup .leaflet-popup-content-wrapper {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.6);
+}
+.leaflet-popup.city-map-popup .leaflet-popup-content {
+  margin: 8px 12px;
+  font-size: 12px;
+}
+.leaflet-popup.city-map-popup .leaflet-popup-tip {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+.leaflet-popup.city-map-popup a.leaflet-popup-close-button {
+  color: var(--text-muted);
+}
+
+/* iPhone: «шторки» снизу (rounded-t-2xl) и низ экрана — над полоской «домой».
+   viewport-fit=cover в app/layout.tsx; на компьютере env() = 0 — ничего не меняется. */
+.rounded-t-2xl {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}

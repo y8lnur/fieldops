@@ -1,0 +1,24 @@
+fastapi[standard]>=0.115
+sqlalchemy>=2.0
+alembic>=1.13
+psycopg[binary]>=3.2
+python-jose[cryptography]>=3.3
+bcrypt>=4.0
+python-multipart>=0.0.9
+pydantic-settings>=2.4
+pandas>=2.2
+openpyxl>=3.1
+xlrd>=2.0  # .xls от Евразии (app/etl/partners.py)
+python-dotenv>=1.0
+rapidfuzz>=3.9
+requests>=2.32           # scripts/fetch_mechta.py — суточный пул API Мечты
+# --- фото чекинов / антифрод ---
+pillow>=11.0               # normalize_image (EXIF, ужатие)
+pymupdf>=1.24              # витрина: PDF → картинки по страницам
+numpy>=2.0                 # препроцессинг для onnx-моделей
+onnxruntime>=1.20          # инференс onnx (screen-модель, если включат)
+opencv-python>=4.10        # FaceDetectorYN (лицо); в slim-образе нужны libgl1+libglib2.0-0
+rapidocr-onnxruntime>=1.2  # OCR числа-челленджа (модели PaddleOCR)
+anthropic>=1.0               # автоперевод уроков RU→KK (app/services/lms_translate.py)
+segno>=1.6                 # QR-код магазина для привязки телефонов витрины (app/api/showcase.py)
+boto3>=1.35                # Cloudflare R2: раздача файлов витрины (app/services/r2.py)
